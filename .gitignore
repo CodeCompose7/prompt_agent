@@ -22,6 +22,8 @@ Thumbs.db
 
 # 에이전트 생성 파일
 notebooks/snake_game.html
+notebooks/startup_report.pptx
+notebooks/multi_agent_report.pptx
 
 # Environment
 .env
