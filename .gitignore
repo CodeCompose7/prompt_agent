@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# 에이전트 생성 파일
+notebooks/snake_game.html
+notebooks/startup_report.pptx
+notebooks/multi_agent_report.pptx
+
+# Environment
+.env
+.env.*
