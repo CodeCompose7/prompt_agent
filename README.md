@@ -36,6 +36,25 @@ docker compose up
 # 4. http://localhost:8888 접속
 ```
 
+### 방법 3: 원격 Ollama + Docker Compose (SSH 포트 포워딩)
+
+로컬에 GPU가 없는 경우, 원격 서버의 Ollama를 SSH 터널로 연결하여 사용할 수 있습니다.
+
+```bash
+# 1. SSH 포트 포워딩 (원격 Ollama → 로컬 11434 포트)
+ssh -L 11434:localhost:11434 username@ssh_computer_ip
+
+# 2. 새 터미널에서 연결 확인
+curl http://localhost:11434/api/tags
+
+# 3. Docker Compose 실행
+docker compose up
+
+# 4. http://localhost:8888 접속
+```
+
+> SSH 터널이 연결된 동안 로컬에서 Ollama를 실행한 것과 동일하게 동작합니다.
+
 ## 노트북 구성
 
 | 파일                       | 강의 파트     | 내용                                                          |
