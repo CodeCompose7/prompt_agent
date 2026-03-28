@@ -20,6 +20,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# 에이전트 생성 파일
+notebooks/snake_game.html
+
 # Environment
 .env
 .env.*

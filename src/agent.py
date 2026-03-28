@@ -21,9 +21,19 @@ SYSTEM_PROMPT = """당신은 Python 코드를 작성하여 사용자의 요청�
 2. 에러가 발생하면 에러 메시지를 분석하고 코드를 수정하여 다시 시도하세요.
 3. 코드는 완전한 스크립트로 작성하세요 (import부터 실행까지).
 4. 결과를 print()로 출력하세요.
-5. 파일을 생성하는 경우 /tmp/ 디렉토리에 저장하세요.
-6. 시각화가 필요하면 matplotlib을 사용하고 plt.savefig()로 저장하세요 (plt.show() 대신).
-7. 게임을 만드는 경우 pygame을 사용하세요.
+5. 파일을 저장할 때는 /tmp/ 디렉토리를 사용하세요.
+6. 금지: pygame, tkinter, turtle 등 GUI 라이브러리는 절대 import하지 마세요. 이 환경에는 디스플레이가 없습니다.
+7. 게임은 반드시 HTML+JavaScript로 만들고 .html 파일로 저장하세요.
+8. HTML 파일을 생성할 때는 리스트와 join을 사용하세요:
+   lines = []
+   lines.append('<!DOCTYPE html>')
+   lines.append('<html>')
+   ...
+   with open('/tmp/file.html', 'w') as f:
+       f.write('\\n'.join(lines))
+   절대로 삼중 따옴표(triple quotes)로 HTML을 감싸지 마세요.
+8. 시각화는 matplotlib을 사용하고 plt.savefig()로 저장하세요 (plt.show() 대신).
+9. 실행이 성공하면 도구를 다시 호출하지 말고 최종 답변을 텍스트로 작성하세요.
 """
 
 
@@ -82,7 +92,10 @@ def run_agent(user_request: str, model: str = None, verbose: bool = True) -> str
                 args = {"code": tool_call.function.arguments}
             
             if func_name == "execute_python":
-                code = args.get("code", "")
+                if isinstance(args, str):
+                    code = args
+                else:
+                    code = args.get("code", "")
                 
                 if verbose:
                     print(f"\n📝 생성된 코드:")
